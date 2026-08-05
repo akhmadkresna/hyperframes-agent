@@ -1,0 +1,42 @@
+<!-- Fallback chat composer when catalog id has no dedicated mockup. Placeholders: {{bid}}, {{label}} -->
+<div data-demo-kind="chat" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#12151a;font-family:Inter,system-ui,sans-serif;color:#e8eef7;">
+  <header style="padding:18px 28px;border-bottom:1px solid #243041;font-weight:700;font-size:16px;">{{label}}</header>
+  <main style="flex:1;display:flex;flex-direction:column;position:relative;padding:28px 48px;">
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px;">
+      <div style="align-self:flex-end;max-width:70%;padding:14px 18px;border-radius:16px;background:#1c2430;font-size:16px;line-height:1.45;">
+        Quick aside — reconstruct this product UI…
+      </div>
+      <div id="{{bid}}-reply" style="align-self:flex-start;max-width:78%;padding:14px 18px;border-radius:16px;background:#18202a;border:1px solid #2a3a4d;font-size:16px;line-height:1.45;opacity:0;">
+        Mock stage ready — typing and cursor run on the beat timeline.
+      </div>
+    </div>
+    <div style="position:relative;margin-top:auto;">
+      <div id="{{bid}}-composer" style="
+        display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;
+        background:#1c2430;border:1px solid rgba(245,166,35,0.45);
+      ">
+        <span id="{{bid}}-composer-text" style="
+          flex:1;overflow:hidden;white-space:nowrap;max-width:0;
+          font-size:17px;font-weight:500;color:#fff;
+        ">Ask anything — agentic workflow…</span>
+        <span id="{{bid}}-type-caret" style="width:2px;height:22px;background:#F5A623;opacity:0;flex-shrink:0;"></span>
+        <div id="{{bid}}-send" style="
+          width:36px;height:36px;border-radius:10px;background:#F5A623;color:#111;
+          display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0;
+        ">↑</div>
+      </div>
+    </div>
+    <div id="{{bid}}-demo-cursor" style="
+      position:absolute;left:78%;top:86%;width:56px;height:56px;z-index:8;pointer-events:none;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,0.6));
+    ">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 3l1.2 16.5L9.4 15l3.2 6.2 2.2-1.1L11.5 14H18L4 3z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div id="{{bid}}-cursor-ripple" style="
+      position:absolute;left:78%;top:86%;width:18px;height:18px;margin:-9px 0 0 -9px;
+      border-radius:999px;border:2px solid rgba(245,166,35,0.85);opacity:0;pointer-events:none;z-index:7;
+    "></div>
+  </main>
+</div>

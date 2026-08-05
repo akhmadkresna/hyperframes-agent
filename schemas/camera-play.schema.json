@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hyperframes-agent.local/schemas/camera-play.schema.json",
+  "title": "CAMERA_PLAY",
+  "description": "A-roll camera-play edit plan (16:9): silence cuts + W/M/C shots + emphasis.",
+  "type": "object",
+  "required": [
+    "version",
+    "format",
+    "durationSec",
+    "sourceDurationSec",
+    "sources",
+    "transcript",
+    "globals",
+    "clips",
+    "shots",
+    "events"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "const": 2 },
+    "format": { "type": "string", "const": "1920x1080" },
+    "durationSec": { "type": "number", "minimum": 0 },
+    "sourceDurationSec": { "type": "number", "minimum": 0 },
+    "sources": {
+      "type": "object",
+      "required": ["aroll", "audio"],
+      "additionalProperties": false,
+      "properties": {
+        "aroll": { "type": "string", "minLength": 1 },
+        "audio": { "type": "string", "enum": ["aroll"] }
+      }
+    },
+    "transcript": { "type": "string", "minLength": 1 },
+    "globals": {
+      "type": "object",
+      "required": ["styleGroup", "focal", "restScale", "maxPeak", "shots"],
+      "additionalProperties": false,
+      "properties": {
+        "styleGroup": { "type": "string", "const": "camera-play-aroll" },
+        "focal": {
+          "type": "object",
+          "required": ["cx", "cy"],
+          "additionalProperties": false,
+          "properties": {
+            "cx": { "type": "number", "minimum": 0, "maximum": 1 },
+            "cy": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "restScale": { "type": "number", "minimum": 1, "maximum": 1.2 },
+        "maxPeak": { "type": "number", "minimum": 1, "maximum": 1.5 },
+        "shots": {
+          "type": "object",
+          "required": ["wide", "medium", "close"],
+          "additionalProperties": false,
+          "properties": {
+            "wide": { "type": "number" },
+            "medium": { "type": "number" },
+            "close": { "type": "number" }
+          }
+        },
+        "silenceSec": { "type": "number", "minimum": 0.15, "maximum": 1.5 },
+        "targetShotSec": { "type": "number", "minimum": 1.5, "maximum": 12 }
+      }
+    },
+    "clips": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/clip" }
+    },
+    "shots": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/shotSpan" }
+    },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/event" }
+    },
+    "captions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["t0", "t1", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "t0": { "type": "number" },
+          "t1": { "type": "number" },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "clip": {
+      "type": "object",
+      "required": ["id", "t0", "t1", "srcStart", "srcEnd"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "t0": { "type": "number" },
+        "t1": { "type": "number" },
+        "srcStart": { "type": "number" },
+        "srcEnd": { "type": "number" },
+        "shot": { "type": "string", "enum": ["wide", "medium", "close"] },
+        "scale": { "type": "number", "minimum": 1, "maximum": 1.5 },
+        "punch": { "type": "boolean" },
+        "label": { "type": ["string", "null"] }
+      }
+    },
+    "shotSpan": {
+      "type": "object",
+      "required": ["t0", "t1", "shot", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "t0": { "type": "number" },
+        "t1": { "type": "number" },
+        "shot": { "type": "string", "enum": ["wide", "medium", "close"] },
+        "scale": { "type": "number" }
+      }
+    },
+    "event": {
+      "oneOf": [
+        { "$ref": "#/$defs/punch" },
+        { "$ref": "#/$defs/ratchet" },
+        { "$ref": "#/$defs/push" },
+        { "$ref": "#/$defs/pull" }
+      ]
+    },
+    "punch": {
+      "type": "object",
+      "required": ["type", "t", "peak"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "const": "punch" },
+        "t": { "type": "number", "minimum": 0 },
+        "peak": { "type": "number", "minimum": 1.05, "maximum": 1.5 },
+        "hold": { "type": "number", "minimum": 0.05, "maximum": 3 },
+        "label": { "type": ["string", "null"] }
+      }
+    },
+    "ratchet": {
+      "type": "object",
+      "required": ["type", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "const": "ratchet" },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          }
+        },
+        "hold": { "type": "number", "minimum": 0.05, "maximum": 3 },
+        "label": { "type": ["string", "null"] }
+      }
+    },
+    "push": {
+      "type": "object",
+      "required": ["type", "t0", "t1", "peak"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "const": "push" },
+        "t0": { "type": "number" },
+        "t1": { "type": "number" },
+        "peak": { "type": "number" },
+        "ease": { "type": "string" },
+        "label": { "type": ["string", "null"] }
+      }
+    },
+    "pull": {
+      "type": "object",
+      "required": ["type", "t0", "t1", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "const": "pull" },
+        "t0": { "type": "number" },
+        "t1": { "type": "number" },
+        "from": { "type": "number" },
+        "to": { "type": "number" },
+        "ease": { "type": "string" },
+        "label": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

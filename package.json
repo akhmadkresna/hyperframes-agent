@@ -1,0 +1,29 @@
+{
+  "name": "hyperframes-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HyperFrames agent workflows: screen-talk + camera-play A-roll → Studio → release",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "new": "node scripts/new-project.mjs",
+    "new-project": "node scripts/new-project.mjs",
+    "analyze": "node scripts/analyze.mjs",
+    "analyze:aroll": "node scripts/analyze-aroll.mjs",
+    "apply-needs": "node scripts/apply-needs.mjs",
+    "digression": "node scripts/digression.mjs",
+    "scaffold": "node scripts/scaffold.mjs",
+    "activity": "node scripts/activity.mjs",
+    "setup:windows": "powershell -ExecutionPolicy Bypass -File scripts/setup-windows.ps1",
+    "build:comps": "node scripts/build-compositions.mjs",
+    "build:aroll": "node scripts/build-camera-play.mjs",
+    "make:proxies": "node scripts/make-preview-proxies.mjs",
+    "studio": "node scripts/studio-preview.mjs",
+    "studio:stop": "node scripts/studio-preview.mjs --stop",
+    "studio:list": "node scripts/studio-preview.mjs --list",
+    "doctor": "npx hyperframes doctor"
+  },
+  "dependencies": {}
+}

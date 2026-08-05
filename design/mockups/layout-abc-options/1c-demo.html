@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="UTF-8"><title>Option 1 · Demo-reconstruct</title></head><body>
+    <style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Fraunces:opsz,wght@9..144,500;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; font-family:'DM Sans',system-ui,sans-serif; }
+  .tag { position:absolute; left:36px; top:28px; z-index:20; font-size:13px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; }
+  .subtag { position:absolute; left:36px; top:52px; z-index:20; font-size:15px; font-weight:700; }
+  .demo-chat { height:100%; display:flex; flex-direction:column; padding:28px 32px; }
+  .demo-top { font-size:13px; letter-spacing:0.12em; color:#888; font-weight:700; margin-bottom:18px; }
+  .demo-msg { max-width:85%; background:#1a1f27; border-radius:18px; padding:16px 18px; font-size:18px; line-height:1.45; color:#e8e8e8; margin-bottom:14px; }
+  .demo-msg.user { align-self:flex-end; background:#243044; }
+  .demo-composer { margin-top:auto; display:flex; align-items:center; gap:12px; background:#161a22; border-radius:999px; padding:14px 18px; border:1px solid rgba(255,255,255,0.08); }
+  .demo-composer span { flex:1; color:#aaa; font-size:17px; }
+  .demo-send { width:40px; height:40px; border-radius:50%; background:#F5A623; color:#111; display:grid; place-items:center; font-weight:800; }
+
+      body { background:#05070A; color:#fff; }
+      .tag { color:#F5A623; } .subtag { color:rgba(255,255,255,0.55); }
+      .grid { position:absolute; inset:0; background-image:
+        radial-gradient(ellipse 70% 60% at 36% 45%, rgba(28,48,88,0.55) 0%, transparent 70%),
+        linear-gradient(rgba(90,130,180,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90,130,180,0.08) 1px, transparent 1px);
+        background-size:auto,96px 96px,96px 96px; }
+      .bloom { position:absolute; right:-40px; bottom:-40px; width:700px; height:700px;
+        background:radial-gradient(ellipse 55% 55% at 60% 50%, rgba(59,110,255,0.55) 0%, transparent 70%); filter:blur(40px); }
+      .panel { position:absolute; left:64px; top:120px; width:1180px; height:860px; border-radius:28px; overflow:hidden; background:#0E1116;
+        box-shadow:0 28px 80px rgba(0,0,0,0.55); }
+      .title { position:absolute; left:64px; top:48px; }
+      .title .eye { color:#F5A623; font-size:15px; font-weight:700; letter-spacing:0.14em; }
+      .title h2 { font-size:28px; font-weight:800; margin-top:6px; }
+      .cam { position:absolute; right:48px; bottom:48px; width:300px; height:450px; border-radius:24px; overflow:hidden;
+        box-shadow:0 0 60px rgba(59,110,255,0.45), 0 18px 48px rgba(0,0,0,0.5); background:#111; }
+      .cam img { width:100%; height:100%; object-fit:cover; object-position:center top; }
+    </style>
+    <div class="grid"></div><div class="bloom"></div>
+    <div class="tag">Option 1 · Demo-reconstruct</div><div class="subtag">Contrast — dark stage + soft mockup panel</div>
+    <div class="title"><div class="eye">DIGRESSION</div><h2>ChatGPT — composer typing</h2></div>
+    <div class="panel"><div class="demo-chat">
+      <div class="demo-top">CHATGPT · STYLIZED MOCKUP</div>
+      <div class="demo-msg">Jelaskan cara pasang app menu di Odoo Studio tanpa koding.</div>
+      <div class="demo-msg user">Tolong buatkan 1 app menu untuk toko material.</div>
+      <div class="demo-composer"><span>Ask anything — agentic workflow…</span><div class="demo-send">↑</div></div>
+    </div></div>
+    <div class="cam"><img src="cam-tall.jpg" /></div></body></html>

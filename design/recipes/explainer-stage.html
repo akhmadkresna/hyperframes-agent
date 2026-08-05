@@ -1,0 +1,144 @@
+<!--
+  Recipe: explainer-stage (LOCKED soft studio)
+  BG: cream soft-studio wash (#F3F1EC) — same float language as screen-work
+  Cam: tall soft-float (~480×900, radius 36) — soft shadow only, NO blue bloom, NO orange frame
+  Type: Fraunces headline + white card concept nodes + keyword bullets (terracotta #C45C26)
+  Ref: design/mockups/layout-abc-options/2a-explainer.html
+  Framework: config/framework.json → softStudio
+  Requires: portrait cam at assets/cam.mp4 (root owns media in production)
+  Production: scripts/build-compositions.mjs generates beat-scoped comps from this lock
+-->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Fraunces:opsz,wght@9..144,500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #F3F1EC;
+    }
+  </style>
+</head>
+<body>
+<div
+  id="root"
+  data-composition-id="explainer-stage"
+  data-start="0"
+  data-duration="8"
+  data-width="1920"
+  data-height="1080"
+  class="clip"
+  style="position:relative;width:1920px;height:1080px;overflow:hidden;background:#F3F1EC;"
+>
+  <div
+    id="studio-wash"
+    class="clip"
+    data-start="0"
+    data-duration="8"
+    data-track-index="0"
+    style="
+      position:absolute;left:0;top:0;width:1420px;height:1080px;
+      background:
+        radial-gradient(ellipse 80% 70% at 30% 40%, rgba(255,255,255,0.9) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 85% 20%, rgba(196,92,38,0.06) 0%, transparent 55%),
+        linear-gradient(180deg,#F7F5F0 0%,#EDE9E1 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,0.55) 78%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,0.55) 78%, transparent 100%);
+    "
+  ></div>
+
+  <!-- Production: cam lives on root index as #root-cam-frame (soft float, no bloom) -->
+  <div
+    id="cam-frame"
+    style="
+      position:absolute;right:64px;top:80px;width:480px;height:900px;
+      border-radius:36px;overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.04), 0 28px 70px rgba(0,0,0,0.16);
+      background:#0A0A0A;
+    "
+  >
+    <video
+      id="cam-video"
+      class="clip"
+      data-start="0"
+      data-duration="8"
+      data-track-index="1"
+      src="assets/cam.mp4"
+      muted
+      playsinline
+      style="width:100%;height:100%;object-fit:cover;object-position:center top;"
+    ></video>
+  </div>
+
+  <div
+    id="stage-content"
+    class="clip"
+    data-start="0"
+    data-duration="8"
+    data-track-index="2"
+    style="position:absolute;left:80px;top:160px;width:1000px;max-width:1000px;"
+  >
+    <div id="eyebrow" style="font-weight:800;font-size:16px;letter-spacing:0.16em;color:#C45C26;text-transform:uppercase;">
+      AGENTIC AI
+    </div>
+    <div id="kicker" style="
+      font-family:Fraunces, Georgia, serif;font-weight:500;font-size:56px;line-height:1.1;color:#1a1a1a;
+      margin:18px 0 28px;max-width:14ch;
+    ">Metode tanpa koding</div>
+    <div id="concept" style="display:flex;gap:14px;margin-bottom:40px;">
+      <div id="c-node-0" style="flex:1;padding:20px;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,0.06);font-weight:800;font-size:17px;color:#1a1a1a;">
+        <em style="display:block;font-style:normal;color:#C45C26;font-size:11px;letter-spacing:0.14em;margin-bottom:8px;">01</em>
+        Prompt
+      </div>
+      <div id="c-node-1" style="flex:1;padding:20px;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,0.06);font-weight:800;font-size:17px;color:#1a1a1a;">
+        <em style="display:block;font-style:normal;color:#C45C26;font-size:11px;letter-spacing:0.14em;margin-bottom:8px;">02</em>
+        AI Agent
+      </div>
+      <div id="c-node-2" style="flex:1;padding:20px;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,0.06);font-weight:800;font-size:17px;color:#1a1a1a;">
+        <em style="display:block;font-style:normal;color:#C45C26;font-size:11px;letter-spacing:0.14em;margin-bottom:8px;">03</em>
+        Execute
+      </div>
+    </div>
+    <div id="bullets">
+      <div class="bullet" style="display:flex;align-items:flex-start;gap:14px;font-weight:700;font-size:26px;line-height:1.25;color:#2a2a2a;">
+        <span style="flex:0 0 10px;width:10px;height:10px;margin-top:12px;border-radius:999px;background:#C45C26;"></span>
+        <span>Kustomisasi <span class="hl" style="display:inline-block;color:#C45C26">Odoo</span> lewat AI, bukan script</span>
+      </div>
+      <div class="bullet" style="display:flex;align-items:flex-start;gap:14px;margin-top:18px;font-weight:700;font-size:26px;line-height:1.25;color:#2a2a2a;">
+        <span style="flex:0 0 10px;width:10px;height:10px;margin-top:12px;border-radius:999px;background:#C45C26;"></span>
+        <span>Satu alur: prompt → agent → hasil</span>
+      </div>
+      <div class="bullet" style="display:flex;align-items:flex-start;gap:14px;margin-top:18px;font-weight:700;font-size:26px;line-height:1.25;color:#2a2a2a;">
+        <span style="flex:0 0 10px;width:10px;height:10px;margin-top:12px;border-radius:999px;background:#C45C26;"></span>
+        <span>Siap lanjut ke screen-work putih</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#cam-frame", { opacity: 0, scale: 0.985, duration: 0.55, ease: "power2.out" }, 0.04);
+    ["#c-node-0", "#c-node-1", "#c-node-2"].forEach((sel, i) => {
+      tl.from(sel, { opacity: 0, y: 16, scale: 0.92, duration: 0.45, ease: "power2.out" }, 0.15 + i * 0.12);
+    });
+    tl.from("#eyebrow", { opacity: 0, x: -12, duration: 0.35, ease: "power2.out" }, 0.28);
+    tl.from("#kicker", { opacity: 0, y: 14, duration: 0.45, ease: "power2.out" }, 0.36);
+    gsap.utils.toArray(".bullet").forEach((el, i) => {
+      tl.from(el, { opacity: 0, y: 18, duration: 0.4, ease: "power2.out" }, 0.55 + i * 0.1);
+    });
+    gsap.utils.toArray(".hl").forEach((el, i) => {
+      tl.to(el, { scale: 1.14, duration: 0.32, yoyo: true, repeat: 1, ease: "back.out(2)", transformOrigin: "50% 50%" }, 0.95 + i * 0.28);
+    });
+    tl.to("#c-node-1", { scale: 1.04, duration: 0.55, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "50% 50%" }, 1.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["explainer-stage"] = tl;
+  </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!-- Stylized Google Keep note — fake vault for API key (no real Keep / secrets). Placeholders: {{bid}} -->
+<div data-demo-kind="notes" style="position:absolute;inset:0;display:flex;background:#202124;font-family:Inter,system-ui,sans-serif;color:#e8eaed;">
+  <aside style="width:220px;flex-shrink:0;background:#17181a;border-right:1px solid #2d2f33;padding:22px 14px;display:flex;flex-direction:column;gap:8px;">
+    <div style="font-weight:700;font-size:18px;letter-spacing:0.02em;margin-bottom:10px;">Keep</div>
+    <div style="padding:10px 12px;border-radius:999px;background:#3c4043;font-size:13px;">Notes</div>
+    <div style="padding:10px 12px;border-radius:999px;font-size:13px;color:#9aa0a6;">Reminders</div>
+    <div style="padding:10px 12px;border-radius:999px;font-size:13px;color:#9aa0a6;">Archive</div>
+  </aside>
+  <main style="flex:1;padding:28px 36px;position:relative;min-width:0;">
+    <div style="font-size:13px;color:#9aa0a6;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px;">{{label}}</div>
+    <div style="
+      max-width:720px;padding:22px 24px 28px;border-radius:12px;
+      background:#fef6c7;color:#202124;box-shadow:0 10px 40px rgba(0,0,0,0.35);
+    ">
+      <div style="font-weight:700;font-size:20px;margin-bottom:12px;">Odoo RPC — agent key</div>
+      <div style="font-size:14px;color:#5f6368;margin-bottom:16px;">Private note · demo only</div>
+      <div id="{{bid}}-composer" style="
+        font-family:ui-monospace,Consolas,monospace;font-size:16px;line-height:1.5;
+        background:#fff8d6;border:1px dashed #e0c35a;border-radius:8px;padding:14px 16px;
+        min-height:72px;position:relative;
+      ">
+        <span id="{{bid}}-composer-text" style="display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;">
+          rpc_key = "************************"
+        </span>
+        <span id="{{bid}}-type-caret" style="display:inline-block;width:2px;height:18px;background:#F5A623;vertical-align:middle;opacity:0;margin-left:2px;"></span>
+      </div>
+      <div id="{{bid}}-reply" style="margin-top:14px;font-size:14px;color:#3c4043;opacity:0;">
+        Saved for the AI agent — never paste real keys on camera.
+      </div>
+    </div>
+    <div id="{{bid}}-demo-cursor" style="
+      position:absolute;left:58%;top:52%;width:56px;height:56px;z-index:8;pointer-events:none;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,0.55));
+    ">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 3l8.5 17 1.5-7 7-1.5L4 3z" fill="#F5A623" stroke="#111" stroke-width="1.2"/>
+      </svg>
+      <div id="{{bid}}-cursor-ripple" style="
+        position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:999px;
+        border:2px solid #F5A623;opacity:0;transform:scale(0.4);
+      "></div>
+    </div>
+    <div id="{{bid}}-send" style="display:none;"></div>
+  </main>
+</div>

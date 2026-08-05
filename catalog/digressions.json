@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "primaryTopics": [
+    "odoo",
+    "udu",
+    "agentic studio",
+    "tokomaterial",
+    "verifikasi email",
+    "database expired",
+    "studio"
+  ],
+  "entries": [
+    {
+      "id": "claude-pricing",
+      "hint": "Claude / Anthropic pricing or plans",
+      "suggestedUrl": "https://www.anthropic.com/pricing",
+      "keywords": [
+        "claude pricing",
+        "claude price",
+        "anthropic pricing",
+        "claude plans",
+        "claude subscription",
+        "claude pro",
+        "claude max",
+        "harga claude",
+        "pricing claude",
+        "claude code",
+        "cloud code",
+        "20 usd per month",
+        "usd per month",
+        "subscription per bulan",
+        "per bulan 20",
+        "harga langganan claude",
+        "langganan claude",
+        "berlangganan claude",
+        "dua puluh dolar",
+        "20 dolar",
+        "20 usd",
+        "350 ribu",
+        "360 ribu",
+        "350-360"
+      ]
+    },
+    {
+      "id": "claude-product",
+      "hint": "Claude.ai product / chat UI aside (not main Odoo topic)",
+      "suggestedUrl": "https://claude.ai",
+      "keywords": [
+        "claude.ai",
+        "on claude",
+        "open claude",
+        "ask claude",
+        "claude chat",
+        "buka claude",
+        "tanya claude",
+        "pakai claude"
+      ],
+      "requireAside": true
+    },
+    {
+      "id": "chatgpt",
+      "hint": "ChatGPT / OpenAI aside (how we used to work)",
+      "suggestedUrl": "https://chatgpt.com",
+      "keywords": [
+        "chatgpt",
+        "chat gpt",
+        "judge gpt",
+        "judgegpt",
+        "jgbt",
+        "si jgbt",
+        "tanya si jgbt",
+        "used to use chatgpt",
+        "used chatgpt",
+        "openai",
+        "gpt-4",
+        "gpt4",
+        "dulu pakai chatgpt",
+        "dulu pake chatgpt",
+        "pakai chatgpt",
+        "pake chatgpt",
+        "tanya chatgpt",
+        "tanya chat gpt"
+      ]
+    },
+    {
+      "id": "chatgpt-pricing",
+      "hint": "ChatGPT pricing / Plus plans",
+      "suggestedUrl": "https://openai.com/chatgpt/pricing",
+      "keywords": [
+        "chatgpt pricing",
+        "chatgpt plus",
+        "openai pricing",
+        "harga chatgpt",
+        "langganan chatgpt",
+        "chatgpt plus harga"
+      ]
+    },
+    {
+      "id": "cursor-ide",
+      "hint": "Cursor IDE aside",
+      "suggestedUrl": "https://cursor.com",
+      "keywords": [
+        "cursor ide",
+        "cursor.sh",
+        "in cursor",
+        "cursor editor",
+        "di cursor",
+        "pakai cursor"
+      ],
+      "requireAside": true
+    },
+    {
+      "id": "gemini",
+      "hint": "Google Gemini aside",
+      "suggestedUrl": "https://gemini.google.com",
+      "keywords": [
+        "google gemini",
+        "gemini ai",
+        "bard google",
+        "pakai gemini",
+        "tanya gemini"
+      ],
+      "requireAside": true
+    },
+    {
+      "id": "google-keep",
+      "hint": "Stylized notes vault for storing an API key (demo — not real Keep / secrets)",
+      "suggestedUrl": null,
+      "keywords": [
+        "google keep",
+        "simpen api",
+        "simpan api",
+        "simpen api-g",
+        "simpan api-g",
+        "simpen api g",
+        "kita simpen api",
+        "kita simpan api",
+        "simpen di mana",
+        "simpan di mana",
+        "keep notes",
+        "api key simpan",
+        "api key simpen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "cam": {
+    "language": "id",
+    "languageName": "Bahasa Indonesia",
+    "note": "Portrait cam VO is always Bahasa Indonesia (may include English product names)."
+  },
+  "transcribe": {
+    "engine": "whisper",
+    "model": "small",
+    "language": "id",
+    "avoidEnglishOnlyModels": true
+  },
+  "explainerOverlay": {
+    "maxGlassSec": 15,
+    "note": "Explainer beats shorter than this (except the first) default to glass cards over live screen. Author overlay.onScreen to override. Never leave onScreen true over live PII after a privacy frost ends — see skills/screen-talk/references/privacy.md."
+  },
+  "privacy": {
+    "defaultBlur": 22,
+    "defaultGag": "progress",
+    "note": "Live-screen PII uses privacy.masks (root frosted screen crop). Prefer demo-reconstruct for secret UIs (API keys / Keep). See skills/screen-talk/references/privacy.md."
+  },
+  "demoSfx": {
+    "typing": "design/sfx/keyboardtyping.mp3",
+    "volume": 0.42,
+    "note": "Auto-wired on demo-reconstruct chat/ide/notes; live Claude/ChatGPT composers use beat.typingSfx[{at,until}] (build-compositions.mjs)."
+  },
+  "screenWork": {
+    "whiteStage": true,
+    "titlebar": false,
+    "pipBorder": false,
+    "bakeWindowCrop": true,
+    "frame": { "left": 230, "top": 110, "width": 1460, "height": 860, "radius": 48 },
+    "pip": { "right": 64, "top": 634, "width": 260, "height": 390, "radius": 20 },
+    "windowCrop": null,
+    "note": "LOCKED house look for Layout B: white stage, soft-float open window (no Mac titlebar), soft-shadow PiP (no orange border). build-compositions reads this, then project SCREEN_TALK.json screenWork overrides. When windowCrop {x,y,w,h} is set (usually per-project), bakeWindowCrop ffmpeg-bakes assets/screen-float.mp4 so the float fills edge-to-edge. Mockup: design/mockups/screen-work-float/render-agreed.html"
+  },
+  "softStudio": {
+    "stage": "#F3F1EC",
+    "accent": "#C45C26",
+    "type": "#1a1a1a",
+    "typeMuted": "#6a655c",
+    "headingFont": "Fraunces, Georgia, serif",
+    "bodyFont": "\"DM Sans\", system-ui, sans-serif",
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Fraunces:opsz,wght@9..144,500;700&display=swap",
+    "cam": { "right": 64, "top": 80, "width": 480, "height": 900, "radius": 36 },
+    "camShadow": "0 4px 12px rgba(0,0,0,0.04), 0 28px 70px rgba(0,0,0,0.16)",
+    "bloom": false,
+    "mockRadius": 40,
+    "mockShadow": "0 4px 12px rgba(0,0,0,0.04), 0 28px 70px rgba(0,0,0,0.14)",
+    "note": "LOCKED house look for Layout A (explainer-stage) + C (demo-reconstruct): cream soft-studio stage, Fraunces headings, DM Sans body, terracotta accent, soft-float cam (no blue bloom). Harmonizes with Layout B float language. Mockup: design/mockups/layout-abc-options/2a-explainer.html + 2c-demo.html. build-compositions reads this; project SCREEN_TALK.json softStudio overrides."
+  },
+  "cameraPlay": {
+    "focal": { "cx": 0.5, "cy": 0.42 },
+    "restScale": 1,
+    "maxPeak": 1.35,
+    "maxPunchesPerMin": 6,
+    "silenceSec": 0.35,
+    "targetShotSec": 4.0,
+    "pushPeak": 1.13,
+    "pushDurationSec": 5.5,
+    "pushMinGapSec": 48,
+    "shots": { "wide": 1.0, "medium": 1.15, "close": 1.28 },
+    "note": "v1.1.x hard cuts + slow push/pull; v1.2 phrase captions."
+  }
+}

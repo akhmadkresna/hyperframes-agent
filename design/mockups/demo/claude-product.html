@@ -1,0 +1,55 @@
+<!-- Stylized Claude.ai chat shell. Placeholders: {{bid}} -->
+<div data-demo-kind="chat" style="position:absolute;inset:0;display:flex;background:#1a1814;font-family:Inter,system-ui,sans-serif;color:#f3eee5;">
+  <aside style="width:220px;flex-shrink:0;background:#14120f;border-right:1px solid #2c2822;padding:20px 14px;display:flex;flex-direction:column;gap:10px;">
+    <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;">
+      <span style="width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,#d97757,#c96442);"></span>
+      Claude
+    </div>
+    <div style="margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid #3a342c;font-size:13px;color:#cfc5b6;">+ New chat</div>
+    <div style="padding:8px 12px;font-size:12px;color:#8a8072;">Recents</div>
+    <div style="padding:8px 12px;border-radius:10px;background:#24201a;font-size:13px;">Pricing aside</div>
+    <div style="padding:8px 12px;font-size:13px;color:#8a8072;">Studio brief</div>
+  </aside>
+  <main style="flex:1;display:flex;flex-direction:column;position:relative;min-width:0;background:#1f1c17;">
+    <div style="padding:18px 28px;font-weight:600;font-size:15px;color:#e8dfd2;">Claude</div>
+    <div style="flex:1;padding:24px 44px;display:flex;flex-direction:column;gap:16px;">
+      <div style="align-self:flex-end;max-width:68%;padding:14px 18px;border-radius:16px;background:#2a251e;font-size:16px;line-height:1.45;">
+        Compare this to how we ask Claude…
+      </div>
+      <div id="{{bid}}-reply" style="align-self:flex-start;max-width:78%;padding:14px 18px;border-radius:16px;background:#26211b;border:1px solid #3a342c;font-size:16px;line-height:1.45;opacity:0;">
+        Claude can hold longer context and draft structured next steps…
+      </div>
+    </div>
+    <div style="padding:0 44px 28px;position:relative;">
+      <div id="{{bid}}-composer" style="
+        position:relative;width:100%;box-sizing:border-box;padding:14px 56px 14px 18px;border-radius:18px;
+        background:#2a251e;border:1px solid #4a3f32;box-shadow:0 10px 32px rgba(0,0,0,0.4);
+        min-height:64px;display:flex;align-items:center;
+      ">
+        <span id="{{bid}}-composer-text" style="
+          display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;vertical-align:middle;
+          font-size:17px;font-weight:500;color:#f7f1e8;
+        ">Ask Claude about the workflow…</span>
+        <span id="{{bid}}-type-caret" style="display:inline-block;width:2px;height:22px;background:#D97757;opacity:0;vertical-align:middle;margin-left:2px;"></span>
+        <div id="{{bid}}-send-slot" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);">
+          <div id="{{bid}}-send" style="
+            width:36px;height:36px;border-radius:12px;background:#D97757;color:#1a1410;
+            display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;
+          ">↑</div>
+        </div>
+      </div>
+    </div>
+    <div id="{{bid}}-demo-cursor" style="
+      position:absolute;left:74%;top:80%;width:56px;height:56px;z-index:8;pointer-events:none;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,0.6));
+    ">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 3l1.2 16.5L9.4 15l3.2 6.2 2.2-1.1L11.5 14H18L4 3z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div id="{{bid}}-cursor-ripple" style="
+      position:absolute;left:74%;top:80%;width:18px;height:18px;margin:-9px 0 0 -9px;
+      border-radius:999px;border:2px solid rgba(217,119,87,0.9);opacity:0;pointer-events:none;z-index:7;
+    "></div>
+  </main>
+</div>

@@ -1,0 +1,68 @@
+<!-- Stylized Cursor IDE + agent panel. Placeholders: {{bid}} -->
+<div data-demo-kind="ide" style="position:absolute;inset:0;display:flex;background:#1e1e1e;font-family:ui-monospace,Consolas,monospace;color:#d4d4d4;">
+  <aside style="width:52px;flex-shrink:0;background:#181818;border-right:1px solid #2d2d2d;display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:16px;">
+    <span style="width:22px;height:22px;border-radius:4px;background:#3c3c3c;"></span>
+    <span style="width:22px;height:22px;border-radius:4px;background:#0078d4;"></span>
+    <span style="width:22px;height:22px;border-radius:4px;background:#3c3c3c;"></span>
+  </aside>
+  <section style="width:220px;flex-shrink:0;background:#252526;border-right:1px solid #2d2d2d;padding:14px 12px;font-family:Inter,system-ui,sans-serif;">
+    <div style="font-size:11px;letter-spacing:0.08em;color:#888;margin-bottom:10px;">EXPLORER</div>
+    <div style="font-size:13px;padding:4px 6px;color:#ccc;">odoo-agentic-studio</div>
+    <div style="font-size:13px;padding:4px 6px 4px 18px;color:#9cdcfe;">index.html</div>
+    <div style="font-size:13px;padding:4px 6px 4px 18px;color:#9cdcfe;">SCREEN_TALK.json</div>
+    <div style="font-size:13px;padding:4px 6px 4px 18px;background:#37373d;color:#fff;">compose.mjs</div>
+  </section>
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0;position:relative;">
+    <div style="padding:10px 16px;background:#2d2d2d;font-size:12px;font-family:Inter,system-ui,sans-serif;color:#bbb;">compose.mjs — Cursor</div>
+    <div style="flex:1;display:flex;min-height:0;">
+      <div style="flex:1;padding:16px 20px;font-size:14px;line-height:1.55;overflow:hidden;">
+        <div style="color:#569cd6;">async</div>
+        <div><span style="color:#dcdcaa;">function</span> <span style="color:#4ec9b0;">buildBeat</span>() {</div>
+        <div style="padding-left:18px;color:#ce9178;">// screen-talk demo reconstruct</div>
+        <div style="padding-left:18px;"><span style="color:#569cd6;">return</span> <span style="color:#ce9178;">mockup</span>;</div>
+        <div>}</div>
+      </div>
+      <aside style="width:340px;flex-shrink:0;background:#1a1a1a;border-left:1px solid #2d2d2d;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;">
+        <div style="padding:12px 14px;border-bottom:1px solid #2d2d2d;font-weight:700;font-size:13px;color:#eee;">Cursor Agent</div>
+        <div style="flex:1;padding:14px;display:flex;flex-direction:column;gap:12px;">
+          <div style="padding:10px 12px;border-radius:10px;background:#252526;font-size:13px;line-height:1.4;color:#ccc;">
+            Rebuild this beat as a mockup DOM…
+          </div>
+          <div id="{{bid}}-reply" style="padding:10px 12px;border-radius:10px;background:#1e3a2f;border:1px solid #2d6a4f;font-size:13px;line-height:1.4;opacity:0;">
+            Done — composer typing + cursor hop wired to the beat timeline.
+          </div>
+        </div>
+        <div style="padding:12px;border-top:1px solid #2d2d2d;">
+          <div id="{{bid}}-composer" style="
+            position:relative;width:100%;box-sizing:border-box;padding:10px 44px 10px 12px;border-radius:10px;
+            background:#252526;border:1px solid #3c3c3c;min-height:44px;display:flex;align-items:center;
+          ">
+            <span id="{{bid}}-composer-text" style="
+              display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;vertical-align:middle;
+              font-size:13px;font-weight:500;color:#fff;
+            ">Add typing motion to the agent panel…</span>
+            <span id="{{bid}}-type-caret" style="display:inline-block;width:2px;height:16px;background:#F5A623;opacity:0;vertical-align:middle;margin-left:2px;"></span>
+            <div id="{{bid}}-send-slot" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);">
+              <div id="{{bid}}-send" style="
+                width:28px;height:28px;border-radius:8px;background:#0e639c;color:#fff;
+                display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+              ">↑</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div id="{{bid}}-demo-cursor" style="
+      position:absolute;left:88%;top:82%;width:56px;height:56px;z-index:8;pointer-events:none;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,0.6));
+    ">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 3l1.2 16.5L9.4 15l3.2 6.2 2.2-1.1L11.5 14H18L4 3z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div id="{{bid}}-cursor-ripple" style="
+      position:absolute;left:88%;top:82%;width:18px;height:18px;margin:-9px 0 0 -9px;
+      border-radius:999px;border:2px solid rgba(245,166,35,0.85);opacity:0;pointer-events:none;z-index:7;
+    "></div>
+  </main>
+</div>

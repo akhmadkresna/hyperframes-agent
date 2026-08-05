@@ -1,0 +1,128 @@
+<!--
+  Recipe: demo-reconstruct (LOCKED soft studio — C without laptop bezel)
+  Cream soft-studio stage + soft-float mock panel + soft-float tall cam (no bloom).
+  Stage: stylized product mockup DOM (not screenshots) with real-node typing/cursor.
+  Type: Fraunces headline, terracotta eyebrow (#C45C26)
+  Ref: design/mockups/layout-abc-options/2c-demo.html
+  Framework: config/framework.json → softStudio
+  Catalog fragments: design/mockups/demo/<id>.html
+  Production: scripts/build-compositions.mjs stamps {{bid}} and wires GSAP per data-demo-kind
+-->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Fraunces:opsz,wght@9..144,500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #F3F1EC;
+    }
+  </style>
+</head>
+<body>
+<div
+  id="root"
+  data-composition-id="demo-reconstruct"
+  data-start="0"
+  data-duration="8"
+  data-width="1920"
+  data-height="1080"
+  class="clip"
+  style="position:relative;width:1920px;height:1080px;overflow:hidden;background:#F3F1EC;"
+>
+  <div
+    id="studio-wash"
+    class="clip"
+    data-start="0"
+    data-duration="8"
+    data-track-index="0"
+    style="
+      position:absolute;left:0;top:0;width:1420px;height:1080px;
+      background:
+        radial-gradient(ellipse 80% 70% at 30% 40%, rgba(255,255,255,0.9) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 85% 20%, rgba(196,92,38,0.06) 0%, transparent 55%),
+        linear-gradient(180deg,#F7F5F0 0%,#EDE9E1 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,0.55) 78%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,0.55) 78%, transparent 100%);
+    "
+  ></div>
+
+  <div id="aside-label" class="clip" data-start="0" data-duration="8" data-track-index="1"
+    style="position:absolute;left:80px;top:48px;max-width:1100px;">
+    <div id="eyebrow" style="font-weight:800;font-size:14px;letter-spacing:0.14em;color:#C45C26;text-transform:uppercase;">
+      DIGRESSION
+    </div>
+    <div id="headline" style="margin-top:4px;font-family:Fraunces, Georgia, serif;font-weight:500;font-size:38px;color:#1a1a1a;">
+      ChatGPT — composer typing
+    </div>
+  </div>
+
+  <div
+    id="mock-stage"
+    class="clip"
+    data-start="0"
+    data-duration="8"
+    data-track-index="2"
+    style="
+      position:absolute;left:80px;top:130px;width:1160px;height:820px;
+      border-radius:40px;overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.04), 0 28px 70px rgba(0,0,0,0.14);
+      background:#111;
+    "
+  >
+    <!-- Injected from design/mockups/demo/<catalog-id>.html in production -->
+    <div style="height:100%;display:flex;flex-direction:column;padding:28px 32px;color:#e8e8e8;font-family:'DM Sans',system-ui,sans-serif;">
+      <div style="font-size:13px;letter-spacing:0.12em;color:#888;font-weight:700;margin-bottom:18px;">CHATGPT · STYLIZED MOCKUP</div>
+      <div style="max-width:85%;background:#1a1f27;border-radius:18px;padding:16px 18px;font-size:18px;line-height:1.45;margin-bottom:14px;">
+        Jelaskan cara pasang app menu di Odoo Studio tanpa koding.
+      </div>
+      <div style="max-width:85%;align-self:flex-end;background:#243044;border-radius:18px;padding:16px 18px;font-size:18px;line-height:1.45;margin-bottom:14px;">
+        Tolong buatkan 1 app menu untuk toko material.
+      </div>
+      <div style="margin-top:auto;display:flex;align-items:center;gap:12px;background:#161a22;border-radius:999px;padding:14px 18px;border:1px solid rgba(255,255,255,0.08);">
+        <span style="flex:1;color:#aaa;font-size:17px;">Ask anything — agentic workflow…</span>
+        <div style="width:40px;height:40px;border-radius:50%;background:#C45C26;color:#fff;display:grid;place-items:center;font-weight:800;">↑</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Production: cam lives on root index as #root-cam-frame (soft float) -->
+  <div
+    id="cam-frame"
+    style="
+      position:absolute;right:64px;top:80px;width:480px;height:900px;
+      border-radius:36px;overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.04), 0 28px 70px rgba(0,0,0,0.16);
+      background:#0A0A0A;
+    "
+  >
+    <video
+      id="cam-video"
+      class="clip"
+      data-start="0"
+      data-duration="8"
+      data-track-index="3"
+      src="assets/cam.mp4"
+      muted
+      playsinline
+      style="width:100%;height:100%;object-fit:cover;object-position:center top;"
+    ></video>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#aside-label", { opacity: 0, y: -10, duration: 0.35, ease: "power2.out" }, 0.05);
+    tl.from("#mock-stage", { opacity: 0, y: 18, scale: 0.98, duration: 0.4, ease: "power2.out" }, 0.08);
+    tl.from("#cam-frame", { opacity: 0, scale: 0.985, duration: 0.55, ease: "power2.out" }, 0.04);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["demo-reconstruct"] = tl;
+  </script>
+</div>
+</body>
+</html>

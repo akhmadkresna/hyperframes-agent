@@ -1,0 +1,48 @@
+<!-- Stylized Gemini chat shell. Placeholders: {{bid}} -->
+<div data-demo-kind="chat" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#131314;font-family:Inter,system-ui,sans-serif;color:#e3e3e3;">
+  <header style="padding:16px 28px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #2a2a2d;">
+    <span style="width:22px;height:22px;border-radius:999px;background:conic-gradient(#4285f4,#ea4335,#fbbc04,#34a853,#4285f4);"></span>
+    <span style="font-weight:700;font-size:16px;">Gemini</span>
+  </header>
+  <main style="flex:1;display:flex;flex-direction:column;position:relative;min-width:0;padding:28px 56px;">
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px;">
+      <div style="align-self:flex-end;max-width:65%;padding:14px 18px;border-radius:18px;background:#1e1f20;font-size:16px;line-height:1.45;">
+        What would Gemini say about this flow?
+      </div>
+      <div id="{{bid}}-reply" style="align-self:flex-start;max-width:78%;padding:14px 18px;border-radius:18px;background:#1e1f20;border:1px solid #303134;font-size:16px;line-height:1.45;opacity:0;">
+        Break the task into steps, then verify each output against the studio…
+      </div>
+    </div>
+    <div style="position:relative;margin-top:auto;">
+      <div id="{{bid}}-composer" style="
+        position:relative;width:100%;box-sizing:border-box;padding:16px 60px 16px 20px;border-radius:28px;
+        background:#1e1f20;border:1px solid #3c4043;box-shadow:0 10px 36px rgba(0,0,0,0.4);
+        min-height:68px;display:flex;align-items:center;
+      ">
+        <span id="{{bid}}-composer-text" style="
+          display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;vertical-align:middle;
+          font-size:17px;font-weight:500;color:#fff;
+        ">Enter a prompt for Gemini…</span>
+        <span id="{{bid}}-type-caret" style="display:inline-block;width:2px;height:22px;background:#8ab4f8;opacity:0;vertical-align:middle;margin-left:2px;"></span>
+        <div id="{{bid}}-send-slot" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);">
+          <div id="{{bid}}-send" style="
+            width:40px;height:40px;border-radius:999px;background:#8ab4f8;color:#0b57d0;
+            display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;
+          ">↑</div>
+        </div>
+      </div>
+    </div>
+    <div id="{{bid}}-demo-cursor" style="
+      position:absolute;left:78%;top:86%;width:56px;height:56px;z-index:8;pointer-events:none;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,0.6));
+    ">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 3l1.2 16.5L9.4 15l3.2 6.2 2.2-1.1L11.5 14H18L4 3z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div id="{{bid}}-cursor-ripple" style="
+      position:absolute;left:78%;top:86%;width:18px;height:18px;margin:-9px 0 0 -9px;
+      border-radius:999px;border:2px solid rgba(138,180,248,0.9);opacity:0;pointer-events:none;z-index:7;
+    "></div>
+  </main>
+</div>

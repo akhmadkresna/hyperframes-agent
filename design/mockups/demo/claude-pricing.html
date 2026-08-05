@@ -1,0 +1,49 @@
+<!-- Stylized Anthropic / Claude pricing cards. Placeholders: {{bid}} -->
+<div data-demo-kind="pricing" style="position:absolute;inset:0;background:#0f0e0c;font-family:Inter,system-ui,sans-serif;color:#f4efe6;padding:36px 40px;">
+  <div style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#D97757;font-weight:700;">Anthropic</div>
+  <div style="margin-top:8px;font-size:32px;font-weight:800;letter-spacing:-0.02em;">Claude plans</div>
+  <div style="margin-top:8px;font-size:15px;color:#a89f91;max-width:640px;">Compare Free, Pro, and Max — stylized aside, not live pricing.</div>
+  <div style="margin-top:36px;display:flex;gap:20px;align-items:stretch;">
+    <div id="{{bid}}-plan-free" style="
+      flex:1;padding:22px;border-radius:16px;background:#1a1814;border:1px solid #2c2822;
+    ">
+      <div style="font-weight:700;font-size:18px;">Free</div>
+      <div style="margin-top:12px;font-size:28px;font-weight:800;">$0</div>
+      <div style="margin-top:6px;font-size:13px;color:#8a8072;">Limited usage</div>
+    </div>
+    <div id="{{bid}}-plan-featured" style="
+      flex:1.15;padding:24px;border-radius:16px;background:#241f19;border:2px solid #D97757;
+      box-shadow:0 0 0 0 rgba(217,119,87,0.0);
+    ">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-weight:700;font-size:18px;">Pro</div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#1a1410;background:#D97757;padding:4px 8px;border-radius:999px;">POPULAR</span>
+      </div>
+      <div style="margin-top:12px;font-size:32px;font-weight:800;">$20<span style="font-size:14px;font-weight:600;color:#a89f91;">/mo</span></div>
+      <div style="margin-top:6px;font-size:13px;color:#cfc5b6;">More usage · priority access</div>
+      <div id="{{bid}}-plan-cta" style="
+        margin-top:18px;padding:10px 14px;border-radius:10px;background:#D97757;color:#1a1410;
+        font-weight:700;font-size:14px;text-align:center;
+      ">Get Pro</div>
+    </div>
+    <div id="{{bid}}-plan-max" style="
+      flex:1;padding:22px;border-radius:16px;background:#1a1814;border:1px solid #2c2822;
+    ">
+      <div style="font-weight:700;font-size:18px;">Max</div>
+      <div style="margin-top:12px;font-size:28px;font-weight:800;">$100+</div>
+      <div style="margin-top:6px;font-size:13px;color:#8a8072;">Highest limits</div>
+    </div>
+  </div>
+  <div id="{{bid}}-demo-cursor" style="
+    position:absolute;left:48%;top:58%;width:56px;height:56px;z-index:8;pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,0.6));
+  ">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 3l1.2 16.5L9.4 15l3.2 6.2 2.2-1.1L11.5 14H18L4 3z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div id="{{bid}}-cursor-ripple" style="
+    position:absolute;left:48%;top:58%;width:18px;height:18px;margin:-9px 0 0 -9px;
+    border-radius:999px;border:2px solid rgba(217,119,87,0.9);opacity:0;pointer-events:none;z-index:7;
+  "></div>
+</div>

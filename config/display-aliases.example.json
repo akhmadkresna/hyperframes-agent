@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "note": "Copy to projects/<slug>/config/display-aliases.json for footage-specific whisper fixes.",
+  "aliases": {
+    "PRODUCT_MISHEAR": "Real Product Name"
+  }
+}

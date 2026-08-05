@@ -1,0 +1,12 @@
+﻿node_modules/
+projects/
+tools/
+*.mp4
+*.wav
+.DS_Store
+Thumbs.db
+.hyperframes/
+_hf-remote/
+*.log
+.env
+.env.*

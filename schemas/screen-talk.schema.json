@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hyperframes-agent.local/schemas/screen-talk.schema.json",
+  "title": "SCREEN_TALK",
+  "description": "Adapter output for screen-talk projects.",
+  "type": "object",
+  "required": ["version", "format", "durationSec", "sources", "transcript", "globals", "beats"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "format": { "type": "string", "enum": ["1920x1080"] },
+    "durationSec": { "type": "number", "minimum": 0 },
+    "sources": {
+      "type": "object",
+      "required": ["cam", "screen", "audio"],
+      "additionalProperties": false,
+      "properties": {
+        "cam": { "type": "string", "minLength": 1 },
+        "screen": { "type": "string", "minLength": 1 },
+        "audio": { "type": "string", "enum": ["cam"] }
+      }
+    },
+    "transcript": { "type": "string", "minLength": 1 },
+    "globals": {
+      "type": "object",
+      "required": ["styleGroup", "defaultLayout", "density", "camOrientation"],
+      "additionalProperties": false,
+      "properties": {
+        "styleGroup": { "type": "string", "const": "dark-tech-tutorial" },
+        "defaultLayout": {
+          "type": "string",
+          "enum": ["explainer-stage", "screen-work", "demo-reconstruct"]
+        },
+        "density": { "type": "string", "enum": ["auto", "fewer", "more"] },
+        "camOrientation": { "type": "string", "const": "portrait" }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/beat" }
+    }
+  },
+  "$defs": {
+    "roi": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "w": { "type": "number", "minimum": 0, "maximum": 1 },
+        "h": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "enhance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ops": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["zoom", "follow_cursor", "follow_typing", "highlight", "spotlight"]
+          }
+        },
+        "roi": { "anyOf": [{ "$ref": "#/$defs/roi" }, { "type": "null" }] },
+        "cursorPath": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["t", "x", "y"],
+                "additionalProperties": false,
+                "properties": {
+                  "t": { "type": "number" },
+                  "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "y": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["t0", "t1", "roi"],
+            "additionalProperties": false,
+            "properties": {
+              "t0": { "type": "number" },
+              "t1": { "type": "number" },
+              "roi": { "$ref": "#/$defs/roi" },
+              "label": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "needs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["blocked", "ready", "skipped"]
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["demo-mockup", "live-capture-url"]
+        },
+        "hint": { "type": "string" },
+        "suggestedUrl": { "type": ["string", "null"] },
+        "userUrl": { "type": ["string", "null"] },
+        "catalogId": { "type": ["string", "null"] }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": ["id", "t0", "t1", "mode", "layout", "cam", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^b\\d+$" },
+        "t0": { "type": "number", "minimum": 0 },
+        "t1": { "type": "number", "minimum": 0 },
+        "mode": {
+          "type": "string",
+          "enum": ["explainer-stage", "screen-work", "demo-reconstruct"]
+        },
+        "layout": {
+          "type": "string",
+          "enum": ["explainer-stage", "screen-work", "demo-reconstruct"]
+        },
+        "primary": {
+          "type": "string",
+          "enum": ["cam", "screen", "graphics", "capture"]
+        },
+        "reason": { "type": "string" },
+        "transcriptSlice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": { "type": "number" },
+            "end": { "type": "number" },
+            "text": { "type": "string" }
+          }
+        },
+        "cam": {
+          "type": "object",
+          "required": ["orientation", "placement"],
+          "additionalProperties": false,
+          "properties": {
+            "orientation": { "type": "string", "const": "portrait" },
+            "placement": {
+              "type": "string",
+              "enum": ["right-vignette", "pip-br"]
+            }
+          }
+        },
+        "overlay": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "eyebrow": { "type": ["string", "null"] },
+            "title": { "type": ["string", "null"] },
+            "wantCards": { "type": "boolean" },
+            "takeaway": { "type": ["string", "null"] },
+            "bullets": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "maxItems": 4
+            },
+            "onScreen": {
+              "type": "boolean",
+              "description": "Explainer cards float over live screen (PiP cam); skip opaque stage BG"
+            }
+          }
+        },
+        "explainer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "concept": { "type": "string" },
+            "visual": {
+              "type": "string",
+              "enum": ["diagram", "numbered-steps", "kinetic-type", "data", "abstract"]
+            },
+            "assets": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "digression": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string" },
+            "keyword": { "type": "string" },
+            "hint": { "type": "string" }
+          }
+        },
+        "capture": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "suggestedUrl": { "type": ["string", "null"] },
+            "url": { "type": ["string", "null"] },
+            "status": {
+              "type": "string",
+              "enum": ["blocked", "ready", "captured", "skipped"]
+            },
+            "outDir": { "type": "string" },
+            "localPath": { "type": ["string", "null"] }
+          }
+        },
+        "needs": { "$ref": "#/$defs/needs" },
+        "enhance": { "$ref": "#/$defs/enhance" },
+        "hf": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rules": { "type": "array", "items": { "type": "string" } },
+            "blueprint": { "type": ["string", "null"] },
+            "borrow": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  }
+}
